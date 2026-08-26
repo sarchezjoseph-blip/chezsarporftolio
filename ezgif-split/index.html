@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Future is here</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #ff7700;
+            --red: #e63946;
+            --accent-red: #ff334b;
+            --text: #ffffff;
+            --text-muted: #9e9e9e;
+            --text-dim: #6c757d;
+            --bg-card: rgba(18, 18, 20, 0.65);
+            --border-card: rgba(255, 255, 255, 0.08);
+            --bg-nav: rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #050505;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Fixed Background Canvas for Scroll Animation */
+        canvas {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100vw;
+            min-height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.75;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 48px;
+            background: var(--bg-nav);
+            backdrop-filter: blur(14px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--orange);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+        }
+
+        .logo::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: var(--orange);
+            transform: rotate(45deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: var(--text);
+            padding: 8px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.25s;
+        }
+        
+        .btn-outline:hover {
+            background: var(--text);
+            color: #000;
+        }
+
+        /* Section Global */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero .content {
+            max-width: 620px;
+        }
+
+        .hero h1 {
+            font-size: 5.2rem;
+            font-weight: 800;
+            line-height: 1.05;
+            margin: 0 0 24px 0;
+            letter-spacing: -1.5px;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 440px;
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            border: none;
+            color: #000;
+            padding: 14px 34px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 119, 0, 0.3);
+        }
+
+        /* Services Section */
+        .services {
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+            letter-spacing: -0.5px;
+        }
+
+        .services .subtitle {
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 60px auto;
+            line-height: 1.65;
+            font-size: 0.95rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            padding: 44px 32px;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 119, 0, 0.3);
+        }
+
+        .card-icon {
+            color: var(--orange);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        /* ================================================= */
+        /* NEW SECTION 1: SELECTED PROJECTS                  */
+        /* ================================================= */
+        .selected-projects {
+            padding-top: 80px;
+            padding-bottom: 100px;
+        }
+
+        .section-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 36px;
+        }
+
+        .section-tag-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .link-arrow {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        .link-arrow:hover {
+            color: var(--accent-red);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .project-card {
+            background: rgba(14, 14, 16, 0.7);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            overflow: hidden;
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s, border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 51, 75, 0.4);
+        }
+
+        .project-preview {
+            height: 220px;
+            background: #0d0d11;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .project-preview.preview-1 {
+            background: linear-gradient(135deg, rgba(20, 10, 10, 0.85), rgba(5, 5, 5, 0.95)), url('https://images.unsplash.com/photo-1485965120184-e220f721d03e?q=80&w=600&auto=format&fit=crop');
+            background-size: cover;
+        }
+
+        .project-preview.preview-2 {
+            background: linear-gradient(135deg, rgba(30, 25, 20, 0.85), rgba(15, 12, 10, 0.95)), url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=600&auto=format&fit=crop');
+            background-size: cover;
+        }
+
+        .project-preview.preview-3 {
+            background: linear-gradient(135deg, rgba(30, 5, 10, 0.85), rgba(10, 5, 5, 0.95)), url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop');
+            background-size: cover;
+        }
+
+        .preview-badge {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .preview-heading {
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 0;
+            color: #ffffff;
+        }
+
+        .project-info {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .project-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .project-num {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--accent-red);
+        }
+
+        .project-titles h4 {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-titles span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-arrow {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            transition: transform 0.2s, color 0.2s;
+        }
+
+        .project-card:hover .project-arrow {
+            transform: translateX(4px);
+            color: var(--accent-red);
+        }
+
+        /* ================================================= */
+        /* NEW SECTION 2: EDUCATION, SKILLS & PROCESS        */
+        /* ================================================= */
+        .edu-process-section {
+            padding-top: 60px;
+            padding-bottom: 80px;
+        }
+
+        .edu-process-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1.3fr 0.9fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        .col-card {
+            background: rgba(14, 14, 18, 0.7);
+            border: 1px solid var(--border-card);
+            border-radius: 14px;
+            padding: 36px 30px;
+            backdrop-filter: blur(12px);
+        }
+
+        .col-heading {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-top: 0;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+
+        .sub-heading {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent-red);
+            margin-bottom: 18px;
+        }
+
+        /* Education list */
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 16px;
+        }
+
+        .edu-item:last-child {
+            border-bottom: none;
+            margin-bottom: 28px;
+        }
+
+        .edu-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+
+        .edu-place {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .edu-year {
+            font-size: 0.8rem;
+            color: var(--accent-red);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Skill Tags */
+        .skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-badge {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #e0e0e0;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .skill-badge:hover {
+            border-color: var(--accent-red);
+            color: #fff;
+            background: rgba(255, 51, 75, 0.1);
+        }
+
+        /* Process Steps */
+        .process-list {
+            position: relative;
+        }
+
+        .process-list::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            bottom: 20px;
+            left: 36px;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .process-step {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .process-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-num {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-red);
+            width: 20px;
+            padding-top: 6px;
+        }
+
+        .step-icon-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #111116;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .step-info h4 {
+            margin: 0 0 4px 0;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--accent-red);
+        }
+
+        .step-info p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* Quote Card */
+        .quote-box {
+            background: linear-gradient(145deg, rgba(70, 15, 22, 0.7), rgba(25, 8, 12, 0.8));
+            border: 1px solid rgba(255, 51, 75, 0.25);
+            border-radius: 14px;
+            padding: 40px 30px;
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 420px;
+        }
+
+        .quote-mark {
+            font-size: 4rem;
+            line-height: 1;
+            color: var(--accent-red);
+            font-family: Georgia, serif;
+            margin-bottom: 10px;
+        }
+
+        .quote-text {
+            font-size: 1.35rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: #fff;
+            margin-bottom: 24px;
+        }
+
+        .signature {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            color: #ffffff;
+            margin-bottom: 28px;
+            opacity: 0.9;
+        }
+
+        .quote-action {
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        .quote-action span {
+            color: var(--accent-red);
+            font-size: 1.2rem;
+        }
+
+        /* ================================================= */
+        /* NEW SECTION 3: LET'S WORK TOGETHER / CONTACT      */
+        /* ================================================= */
+        .work-together-section {
+            padding: 80px 0 100px 0;
+        }
+
+        .work-together-box {
+            background: rgba(14, 14, 18, 0.7);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+            backdrop-filter: blur(12px);
+        }
+
+        .work-together-left h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin: 0 0 20px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .work-together-left h2 .star-icon {
+            color: var(--accent-red);
+            font-size: 2.2rem;
+            vertical-align: middle;
+        }
+
+        .work-together-left p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 36px;
+            max-width: 480px;
+        }
+
+        .freelance-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 51, 75, 0.3);
+            color: var(--accent-red);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+
+        .freelance-badge:hover {
+            background: rgba(255, 51, 75, 0.15);
+            border-color: var(--accent-red);
+            transform: translateX(4px);
+        }
+
+        .contact-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            padding: 14px 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.25s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateX(6px);
+            color: var(--accent-red);
+        }
+
+        .contact-item .c-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: rgba(255, 51, 75, 0.1);
+            color: var(--accent-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        /* AI Features Section */
+        .ai-features {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+
+        .section-top-title {
+            color: var(--red);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: left;
+        }
+
+        .feature-item .icon {
+            color: var(--red);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Explore Patterns Section */
+        .explore-patterns {
+            background: rgba(15, 5, 5, 0.7);
+            border: 1px solid var(--border-card);
+            padding: 80px 40px;
+            border-radius: 12px;
+            margin: 60px 0;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .explore-text .subtitle {
+            color: var(--red);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .explore-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .explore-text p {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .btn-outline-red {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--text);
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-outline-red:hover {
+            border-color: var(--text);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .pattern-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 20px;
+            transition: background 0.3s;
+        }
+
+        .pattern-card:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .pattern-img-placeholder {
+            height: 90px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.25);
+            font-size: 0.8rem;
+        }
+
+        .pattern-card h4 {
+            font-size: 1rem;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* Subscribe & Footer */
+        .subscribe-banner {
+            background: rgba(20, 5, 5, 0.8);
+            border: 1px solid rgba(255, 77, 77, 0.2);
+            border-radius: 12px;
+            padding: 50px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            backdrop-filter: blur(10px);
+        }
+
+        .subscribe-text .subtitle {
+            color: var(--red);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .subscribe-text h2 {
+            font-size: 2.2rem;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subscribe-text p {
+            color: var(--text-muted);
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 15px;
+            min-width: 400px;
+        }
+
+        .subscribe-form input {
+            flex-grow: 1;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 20px;
+            color: white;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .subscribe-form input:focus {
+            outline: none;
+            border-color: var(--red);
+        }
+
+        .btn-primary-red {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: opacity 0.3s;
+        }
+
+        .btn-primary-red:hover {
+            opacity: 0.9;
+        }
+        
+        .ai-footer {
+            padding: 40px 0 80px 0;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+            gap: 40px;
+        }
+
+        .footer-brand .footer-logo {
+            font-weight: 800;
+            font-size: 1.1rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand .logo-icon {
+            color: var(--red);
+            font-size: 1.8rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 280px;
+        }
+
+        .footer-links h4 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0; margin: 0;
+        }
+
+        .footer-links li { margin-bottom: 12px; }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: white; }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.4rem;
+            transition: color 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .cards, .projects-grid, .edu-process-grid, .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .work-together-box, .explore-patterns, .subscribe-banner, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .subscribe-form {
+                min-width: 100%;
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Scroll Animation Canvas -->
+    <canvas id="animationCanvas"></canvas>
+
+    <!-- Navigation Header -->
+    <nav>
+        <a href="index.html" class="logo" style="text-decoration: none;">CHEZSARPORTFOLIO</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <a href="projects.html" class="btn-outline" style="text-decoration: none;">All Projects</a>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="content">
+                <h1>Hi!<br>I am<br>SARCHEZ</h1>
+                <p>Bookkeeper · Video &amp; Photo Editor · Social Media Manager</p>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+            <h2>What I Do</h2>
+            <p class="subtitle">Licensed Financial Advisor and Certified Bookkeeper (NC III). Creative and detail-oriented professional with skills in social media management, video editing, photo editing, and bookkeeping. Proficient in Canva, Adobe Lightroom, CapCut, Microsoft Office, and other bookkeeping software.</p>
+            
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">📒</div>
+                    <h3>Bookkeeping</h3>
+                    <p>Hands-on experience in bookkeeping, financial recordkeeping, bank reconciliation support, data entry, and Microsoft Excel.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎬</div>
+                    <h3>Video Editing</h3>
+                    <p>Creating engaging, high-quality content through precise trimming, transitions, audio synchronization, color enhancement, and visual effects.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🖼️</div>
+                    <h3>Photo Editing</h3>
+                    <p>Specializing in color correction, image enhancement, retouching, cropping, and background editing using Canva and Adobe Lightroom.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📱</div>
+                    <h3>Social Media Management</h3>
+                    <p>Content creation, audience engagement, and building brand presence for organizations and businesses across social platforms.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- SECTION 1: SELECTED PROJECTS                   -->
+        <!-- ============================================== -->
+        <section class="selected-projects">
+            <div class="section-header-row">
+                <div class="section-tag-title">SELECTED PROJECTS</div>
+                <a href="projects.html" class="link-arrow">VIEW ALL PROJECTS <span>&rarr;</span></a>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 01 -->
+                <div class="project-card">
+                    <div class="project-preview preview-1" style="background: linear-gradient(135deg, #1a3a2a 0%, #2d6a4f 100%); display: flex; align-items: center; justify-content: center;">
+                        <span class="preview-badge">JPIAC-RMMC</span>
+                        <h3 class="preview-heading">PICPA<br><span style="color: #a8d5b5; font-size: 0.95rem;">PUBMAT CONTEST</span></h3>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-meta">
+                            <div class="project-num">01</div>
+                            <div class="project-titles">
+                                <h4>PICPA PUBMAT MAKING CONTEST</h4>
+                                <span>GRAPHIC DESIGN · 2024–2025</span>
+                            </div>
+                        </div>
+                        <div class="project-arrow">&rarr;</div>
+                    </div>
+                </div>
+
+                <!-- Project 02 -->
+                <div class="project-card">
+                    <div class="project-preview preview-2" style="background: linear-gradient(135deg, #1c1c2e 0%, #3a3a5c 100%); display: flex; align-items: center; justify-content: center;">
+                        <span class="preview-badge">CHRIST CHURCH</span>
+                        <h3 class="preview-heading" style="color: #e8e8f0;">Church<br>Ministry<br>Visuals</h3>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-meta">
+                            <div class="project-num">02</div>
+                            <div class="project-titles">
+                                <h4>CHURCH PUBMAT</h4>
+                                <span>GRAPHIC DESIGN · 2024–PRESENT</span>
+                            </div>
+                        </div>
+                        <div class="project-arrow">&rarr;</div>
+                    </div>
+                </div>
+
+                <!-- Project 03 -->
+                <div class="project-card">
+                    <div class="project-preview preview-3" style="background: linear-gradient(135deg, #2a1a1a 0%, #6a2d2d 100%); display: flex; align-items: center; justify-content: center;">
+                        <span class="preview-badge">CHESED SHINES</span>
+                        <h3 class="preview-heading">SOCIAL<br>MEDIA<br>MANAGEMENT</h3>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-meta">
+                            <div class="project-num">03</div>
+                            <div class="project-titles">
+                                <h4>CHESED SHINES CORP</h4>
+                                <span>SOCIAL MEDIA · 2023–2024</span>
+                            </div>
+                        </div>
+                        <div class="project-arrow">&rarr;</div>
+                    </div>
+                </div>
+
+                <!-- Project 04 -->
+                <div class="project-card">
+                    <div class="project-preview preview-4" style="background: linear-gradient(135deg, #1a2a3a 0%, #2d4a6a 100%); display: flex; align-items: center; justify-content: center;">
+                        <span class="preview-badge">JAYA FIZZ</span>
+                        <h3 class="preview-heading">BRAND<br>CONTENT<br>CREATION</h3>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-meta">
+                            <div class="project-num">04</div>
+                            <div class="project-titles">
+                                <h4>JAYA FIZZ</h4>
+                                <span>SOCIAL MEDIA · 2024–2025</span>
+                            </div>
+                        </div>
+                        <div class="project-arrow">&rarr;</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ============================================== -->
+        <!-- SECTION 2: EDUCATION, SKILLS & PROCESS         -->
+        <!-- ============================================== -->
+        <section class="edu-process-section" id="process">
+            <div class="edu-process-grid">
+                <!-- Column 1: Education & Skills -->
+                <div class="col-card">
+                    <h3 class="col-heading">EDUCATION &amp; SKILLS</h3>
+                    
+                    <div class="sub-heading">CERTIFICATIONS</div>
+                    <div class="edu-item">
+                        <div>
+                            <div class="edu-title">National Certificate III in Bookkeeping</div>
+                            <div class="edu-place">TESDA · NC III Certified</div>
+                        </div>
+                        <div class="edu-year">NC III</div>
+                    </div>
+                    <div class="edu-item">
+                        <div>
+                            <div class="edu-title">Licensed Financial Advisor</div>
+                            <div class="edu-place">Insurance Commission Philippines</div>
+                        </div>
+                        <div class="edu-year">Active</div>
+                    </div>
+                    <div class="edu-item">
+                        <div>
+                            <div class="edu-title">EF SET English Certification</div>
+                            <div class="edu-place">C2 Proficient Level</div>
+                        </div>
+                        <div class="edu-year">C2</div>
+                    </div>
+                    <div class="edu-item">
+                        <div>
+                            <div class="edu-title">Photo Editing Diploma (Adobe Lightroom)</div>
+                            <div class="edu-place">Alison Online Learning</div>
+                        </div>
+                        <div class="edu-year">Diploma</div>
+                    </div>
+
+                    <div class="sub-heading" style="margin-top: 10px;">SKILLS</div>
+                    <div class="skills-wrap">
+                        <span class="skill-badge">BOOKKEEPING</span>
+                        <span class="skill-badge">CANVA</span>
+                        <span class="skill-badge">ADOBE LIGHTROOM</span>
+                        <span class="skill-badge">CAPCUT</span>
+                        <span class="skill-badge">MICROSOFT EXCEL</span>
+                        <span class="skill-badge">MICROSOFT OFFICE</span>
+                        <span class="skill-badge">SOCIAL MEDIA</span>
+                        <span class="skill-badge">VIDEO EDITING</span>
+                        <span class="skill-badge">PHOTO EDITING</span>
+                        <span class="skill-badge">FINANCIAL RECORDS</span>
+                        <span class="skill-badge">BANK RECONCILIATION</span>
+                    </div>
+                </div>
+
+                <!-- Column 2: Work Process -->
+                <div class="col-card">
+                    <h3 class="col-heading">WORK PROCESS</h3>
+                    
+                    <div class="process-list">
+                        <!-- Step 01 -->
+                        <div class="process-step">
+                            <div class="step-num">01</div>
+                            <div class="step-icon-circle">🤝</div>
+                            <div class="step-info">
+                                <h4>UNDERSTAND</h4>
+                                <p>Listening to your needs, goals, and vision to get full context before starting.</p>
+                            </div>
+                        </div>
+                        <!-- Step 02 -->
+                        <div class="process-step">
+                            <div class="step-num">02</div>
+                            <div class="step-icon-circle">📋</div>
+                            <div class="step-info">
+                                <h4>PLAN</h4>
+                                <p>Organizing the scope, timeline, and tools needed for the task.</p>
+                            </div>
+                        </div>
+                        <!-- Step 03 -->
+                        <div class="process-step">
+                            <div class="step-num">03</div>
+                            <div class="step-icon-circle">✏️</div>
+                            <div class="step-info">
+                                <h4>CREATE</h4>
+                                <p>Crafting content — editing, designing, recording, and organizing data.</p>
+                            </div>
+                        </div>
+                        <!-- Step 04 -->
+                        <div class="process-step">
+                            <div class="step-num">04</div>
+                            <div class="step-icon-circle">🔎</div>
+                            <div class="step-info">
+                                <h4>REVIEW</h4>
+                                <p>Quality-checking every output to ensure accuracy and professionalism.</p>
+                            </div>
+                        </div>
+                        <!-- Step 05 -->
+                        <div class="process-step">
+                            <div class="step-num">05</div>
+                            <div class="step-icon-circle">🚀</div>
+                            <div class="step-info">
+                                <h4>DELIVER</h4>
+                                <p>Submitting polished, reliable, and high-quality results on time.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 3: Quote Card -->
+                <div class="quote-box">
+                    <div>
+                        <div class="quote-mark">&ldquo;</div>
+                        <div class="quote-text">I can do all things through Christ who strengthens me.</div>
+                        <div class="signature">— Philippians 4:13</div>
+                    </div>
+                    <div class="quote-action">
+                        LET'S WORK TOGETHER. <span>+</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- SECTION 3: LET'S WORK TOGETHER                 -->
+        <!-- ============================================== -->
+        <section class="work-together-section" id="contact">
+            <div class="work-together-box">
+                <div class="work-together-left">
+                    <h2>LET'S WORK<br>TOGETHER <span class="star-icon">✦</span></h2>
+                    <p>Open for freelance projects and collaborations. Whether you need bookkeeping, content creation, video editing, or social media management — let's connect.</p>
+                    <a href="mailto:sarchezjoseph@gmail.com" class="freelance-badge">
+                        <span>&rarr;</span> AVAILABLE FOR FREELANCE
+                    </a>
+                </div>
+                <div class="contact-items-list">
+                    <a href="mailto:sarchezjoseph@gmail.com" class="contact-item">
+                        <div class="c-icon">✉</div>
+                        <span>sarchezjoseph@gmail.com</span>
+                    </a>
+                    <a href="https://www.facebook.com/sarchezjoseph" target="_blank" class="contact-item">
+                        <div class="c-icon">📘</div>
+                        <span>@sarchezjoseph</span>
+                    </a>
+                    <a href="tel:09670434640" class="contact-item">
+                        <div class="c-icon">📞</div>
+                        <span>09670434640</span>
+                    </a>
+                    <div class="contact-item">
+                        <div class="c-icon">📍</div>
+                        <span>Koronadal City, South Cotabato, Philippines</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Philosophy Section -->
+        <section class="ai-features">
+            <div class="section-top-title">ABOUT SARCHEZ</div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="icon">📒</div>
+                    <h3>Bookkeeper</h3>
+                    <p>NC III Certified. Accurate financial recordkeeping, bank reconciliation, and data entry using MS Excel.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon">🎬</div>
+                    <h3>Video Editor</h3>
+                    <p>Creating polished, engaging content with CapCut — from transitions and audio sync to color grading.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon">🖼️</div>
+                    <h3>Photo Editor</h3>
+                    <p>High-quality image enhancement, retouching, and visual storytelling with Canva and Adobe Lightroom.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon">📱</div>
+                    <h3>Social Media Manager</h3>
+                    <p>Content creation and audience engagement for brands including Chesed Shines Corp and Jaya Fizz.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Organizations Section -->
+        <section class="explore-patterns">
+            <div class="explore-text">
+                <div class="subtitle">ORGANIZATIONS &amp; CLIENTS</div>
+                <h2>Where I've Made an Impact</h2>
+                <p>Delivering creative and financial services across multiple organizations, churches, and businesses in South Cotabato, Philippines.</p>
+                <a href="projects.html" class="btn-outline-red">View All Projects &rarr;</a>
+            </div>
+            <div class="explore-grid">
+                <div class="pattern-card">
+                    <div class="pattern-img-placeholder" style="background: linear-gradient(135deg, #1a3a2a, #2d6a4f); color: #a8d5b5; font-size: 0.75rem; font-weight: bold;">JPIAC-RMMC</div>
+                    <h4>Junior Philippine Institute of Accountants</h4>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-img-placeholder" style="background: linear-gradient(135deg, #1c1c2e, #3a3a5c); color: #c8c8f0; font-size: 0.75rem; font-weight: bold;">CHRIST CHURCH</div>
+                    <h4>Christ Church in Koronadal</h4>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-img-placeholder" style="background: linear-gradient(135deg, #2a1a1a, #6a2d2d); color: #f0c8c8; font-size: 0.75rem; font-weight: bold;">CHESED SHINES</div>
+                    <h4>Chesed Shines Corp</h4>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-img-placeholder" style="background: linear-gradient(135deg, #1a2a3a, #2d4a6a); color: #c8daf0; font-size: 0.75rem; font-weight: bold;">JAYA FIZZ</div>
+                    <h4>Jaya Fizz</h4>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-img-placeholder" style="background: linear-gradient(135deg, #252525, #454545); color: #d0d0d0; font-size: 0.75rem; font-weight: bold;">PICPA CONTEST</div>
+                    <h4>PICPA Pubmat Making Contest</h4>
+                </div>
+                <div class="pattern-card">
+                    <div class="pattern-img-placeholder" style="background: linear-gradient(135deg, #1a2520, #2d4a3a); color: #a8d5b5; font-size: 0.75rem; font-weight: bold;">FREELANCE</div>
+                    <h4>Freelance Projects</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Banner -->
+        <section class="subscribe-banner">
+            <div class="subscribe-text">
+                <div class="subtitle">CHRISUS JOSEPH S. — SARCHEZ</div>
+                <h2>OPEN FOR OPPORTUNITIES.</h2>
+                <p>Licensed Financial Advisor · Certified Bookkeeper NC III · Creative Content Producer</p>
+            </div>
+            <div class="subscribe-form">
+                <a href="mailto:sarchezjoseph@gmail.com" class="btn-primary-red" style="text-decoration: none; display: inline-block;">Get In Touch &rarr;</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="ai-footer container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <span class="logo-icon">❖</span> CHEZSARPORTFOLIO
+                </div>
+                <p>Bookkeeper · Video &amp; Photo Editor · Social Media Manager<br>Koronadal City, South Cotabato, Philippines</p>
+            </div>
+            <div class="footer-links">
+                <h4>SERVICES</h4>
+                <ul>
+                    <li><a href="#services">Bookkeeping</a></li>
+                    <li><a href="#services">Video Editing</a></li>
+                    <li><a href="#services">Photo Editing</a></li>
+                    <li><a href="#services">Social Media</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>PORTFOLIO</h4>
+                <ul>
+                    <li><a href="projects.html">All Projects</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>CONNECT</h4>
+                <ul>
+                    <li><a href="mailto:sarchezjoseph@gmail.com">Email Me</a></li>
+                    <li><a href="https://www.facebook.com/sarchezjoseph" target="_blank">Facebook</a></li>
+                    <li><a href="https://chezsarportfolio.my.canva.site/" target="_blank">Canva Portfolio</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.facebook.com/sarchezjoseph" target="_blank">📘</a>
+                <a href="mailto:sarchezjoseph@gmail.com">✉️</a>
+                <a href="https://chezsarportfolio.my.canva.site/" target="_blank">🎨</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Frame by Frame Scroll Animation Script -->
+    <script>
+        const canvas = document.getElementById('animationCanvas');
+        const context = canvas.getContext('2d');
+        const frameCount = 93;
+        
+        const currentFrame = index => (
+            `frame_${index.toString().padStart(2, '0')}_delay-0.042s.webp`
+        );
+
+        const images = [];
+        let imagesLoaded = 0;
+        
+        const firstImage = new Image();
+        firstImage.src = currentFrame(0);
+        
+        firstImage.onload = function() {
+            canvas.width = firstImage.width;
+            canvas.height = firstImage.height;
+            
+            for (let i = 0; i < frameCount; i++) {
+                const img = new Image();
+                img.src = currentFrame(i);
+                img.onload = () => {
+                    imagesLoaded++;
+                    if (i === 0) {
+                        render(0);
+                    }
+                };
+                images.push(img);
+            }
+        };
+
+        let lastFrameIndex = 0;
+
+        const render = (index) => {
+            if (images[index] && images[index].complete) {
+                context.clearRect(0, 0, canvas.width, canvas.height);
+                context.drawImage(images[index], 0, 0);
+                lastFrameIndex = index;
+            }
+        };
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const maxScrollTop = document.documentElement.scrollHeight - window.innerHeight;
+            
+            if (maxScrollTop > 0) {
+                const scrollFraction = scrollTop / maxScrollTop;
+                const frameIndex = Math.min(
+                    frameCount - 1,
+                    Math.floor(scrollFraction * frameCount)
+                );
+                
+                if (frameIndex !== lastFrameIndex) {
+                    requestAnimationFrame(() => render(frameIndex));
+                }
+            }
+        });
+    </script>
+</body>
+</html>
